@@ -1321,18 +1321,15 @@ Indeed, these formulas are instances of comprehension axioms of second-order log
 %We now revisit Lemma~\ref{lem:eu-general}.
 % If we consider its proof we can see that a more general result also holds.
 %We first introduce some notation to state this result.
-Let ${\bf p}=p_1,\dots,p_k$ be a list of predicate constants; 
-let
-us associate this list with a list of pair-wise distinct predicate variables ${\bf P}=P_1,\dots,P_k$ of the same arity and sorts as the corresponding predicate constants; we call such list {\em matching}. 
-%For a forumla $F$,
-%by $F_{[\overline{p}\mapsto\overline{P}]}$ we denote a formula obtained from $F$ by replacing the predicate constants $p_1,\dots,%p_k$ with the corresponding predicate variables $P_1,\dots,P_k$. We are now ready to state the following generalization of %Lemma~\ref{lem:eu-general}.
+In the following proposition,
+${\bf p}$ is a list $p_1,\dots,p_k$ of predicate constants, and 
+ ${\bf P}$ is a list $P_1,\dots,P_k$ of predicate variables of the same arities and the same argument sorts as the corresponding predicate constants from ${\bf p}$; $F(C, {\bf P})$ is the formula obtained from the description of an aggregate expression $X_1, \dots, X_k : L$ by substituting the variables~${\bf P}$ for the constants ${\bf p}$.
+
 
 
 \begin{proposition}\label{lem:eu-verygeneral}
- Let ${\bf p}$ be a list of predicate constants different from $\in$ such that 
-$F(C,\bf p)$  is the description of an aggregate expression so that~$C$ is the variable associated with that expression; 
-let ${\bf P}$  be a matching list (with respect to ${\bf p}$) of predicate variables. Then  
-  every regular interpretation of $\sigma^\#$ satisfies the formulas
+% Let ${\bf p}$ be a list of predicate constants different from $\in$ such that 
+  Every regular interpretation of $\sigma^\#$ satisfies the formulas
  \medskip
  
  (a) $\forall {\bf P} \exists C\,F(C,\bf P)$
@@ -1347,27 +1344,39 @@ let ${\bf P}$  be a matching list (with respect to ${\bf p}$) of predicate varia
 \end{proposition}
 \begin{proof}
 %Consider arbitrary aggregate expression
-Let  $X_1,\dots,X_k :{\bf L}$ denote an aggregate expression that $F(C,{\bf p})$ is a description of.
+%Let  $X_1,\dots,X_k :{\bf L}$ denote an aggregate expression that $F(C,{\bf p})$ is a description of.
 There are two cases to consider. One when this aggregate expression does not contain global variables, and the other when it does. We focus on the second case, as the first case is similar and simpler.
-Take $W_1,\dots,W_l$ to be the global variables occurring in ${\bf L}$. Variable  $C$ is a function variable and formula $F(C,{\bf p})$ has the form~\eqref{eq:descr2}. Let $Q({\bf P})$ be the formula obtained from $\nu({\bf L})$ 
- by replacing occurrences of predicate constants $\bf p$ with matching predicate variables $\bf P$.
+Take $W_1,\dots,W_l$ to be the global variables occurring in~${\bf L}$. Variable  $C$ is a function variable and formula $F(C,{\bf p})$ has the form~\eqref{eq:descr2}. 
+Let $Q({\bf P})$ be the formula obtained from $\nu({\bf L})$ 
+ by replacing all occurrences of predicate constants~$\bf p$ with corresponding predicate variables $\bf P$.
+Then $F(C, {\bf p})$ can be written as
+$$
+\ba l
+\forall V \nu(W_1) \cdots \nu(W_l)\big(V\in C(\nu(W_1),\dots,\nu(W_l))\\
+\hskip 4cm\lrar
+\exists\, \nu(X_1)\cdots\nu(X_k)\,(V=(\nu(X_1),\dots,\nu(X_k))
+\land {Q({\bf p})})\big).
+\ea
+$$
+
+
  In this case, formula (a) is
 $$
 \ba l
 \forall {\bf P}
-\exists C(
-  \forall V \nu(W_1) \cdots \nu(W_l)(V\in C(\nu(W_1),\dots,\nu(W_l))\\
+\exists C
+  \forall V \nu(W_1) \cdots \nu(W_l)\big(V\in C(\nu(W_1),\dots,\nu(W_l))\\
 \hskip 4cm\lrar
 \exists\, \nu(X_1)\cdots\nu(X_k)\,(V=(\nu(X_1),\dots,\nu(X_k))
 \land 
-Q({\bf P})))).
+Q({\bf P}))\big).
 \ea
 $$    
 It is entailed by the formula
 $$
 \ba l
 \forall {\bf P}
-\forall \nu(W_1) \cdots \nu(W_l) \exists S \forall V (V\in S 
+ \nu(W_1) \cdots \nu(W_l) \exists S \forall V (V\in S 
 \\
 \hskip 4cm\lrar
 \exists\, \nu(X_1)\cdots\nu(X_k)\,(V=(\nu(X_1),\dots,\nu(X_k))
@@ -1381,7 +1390,7 @@ the sort \emph{set} is the entire powerset of the domain of the sort
 Furthermore, formula~(b) is
 $$\ba l
 \forall {\bf P}
-\forall C C'\Big( \Big( \big(
+ C C'\Big( \Big( \big(
  \forall V \nu(W_1) \cdots \nu(W_l)(V\in C(\nu(W_1),\dots,\nu(W_l))\\
 \hskip 4cm\lrar
 \exists\, \nu(X_1)\cdots\nu(X_k)\,(V=(\nu(X_1),\dots,\nu(X_k))
@@ -1416,7 +1425,7 @@ and hence $C=C'$.
 
 It is now time to note that  how $F^C_6(C_6,d1)$ is formula~\eqref{d6} which is the description of an aggregate element~\eqref{ae6} with $C_6$ as the associated variable;
 similarly, $F^C_7(C_7,d2)$ is formula ~\eqref{d7} which is the description of an aggregate element~\eqref{ae7} with~$C_7$ as the associated variable.
-Lemma below is immediate consequence of Proposition~\ref{lem:eu-verygeneral}.
+Lemma below is a special case  of Proposition~\ref{lem:eu-verygeneral}.
 \medskip
 \begin{lemma}\label{lem:eu2}
   Every regular interpretation of $\sigma^\#$ satisfies the formulas
@@ -1485,19 +1494,21 @@ As the first step towards proving Theorem~\ref{thm:bc}, we reformulate it
 as an assertion about provability in a first-order theory.
 
 Consider one more extension of the signature $\sigma^\#$ obtained 
-from the signature extended in Section~\ref{sec:reform1}
-by adding 
+by adding
+%from the signature extended in Section~\ref{sec:reform1}
+%by adding 
 \begin{itemize}
 \item predicate
 constants $D^*_1/3$, $D^*_2/3$ with argument sorts {\em general}
 and 
-\item function constants
-$C_6^*,C_7^*$ similar to the variables 
-$C_6,C_7$, so that~$C_6^*$ and $C_7^*$ are function constants with 
- the value sort \emph{set} and the argument sort is {\em integer}.
+\item function constants 
+$C_2^*,\dots,C_7^*$ similar to the variables $C_2,\dots,C_7$.
+(So~$C_2^*$
+is a function constant with the value sort \emph{set} and the argument
+sort is \emph{integer\/}; and so forth.) 
 \end{itemize}    
 By~$T_{BC}$ we denote the
-first-order theory over the extended signature 
+first-order theory over this extended signature 
 with the following axioms:
 \begin{itemize}
 \item the sentences over~$\sigma^\#$ that are satisfied by all regular
@@ -1561,7 +1572,8 @@ $\exists C_6 D_1\,(F^C_6(C_6,D_1)\wedge H^C_1(D_1))$;\\$\exists C_7 D_2\,(F^C_7(
  By Lemma~\ref{lem:eu2},
   interpretation $\I$ satisfies the formula
   $\forall D_1\exists C_6\,F^C_6(C_6,D_1)$. 
-By Lemma~\ref{lem:privatedefs2},  interpretation $\I$ satisfies the formula $\exists D_1 H^C_1(D_1)$. We conclude that interpretation $\I$ satisfies
+By Lemma~\ref{lem:privatedefs2},  interpretation $\I$ satisfies the formula $\exists D_1 H^C_1(D_1)$.
+These two formulas entail
 the first formula in the lemma statement.
 %the formula $\exists C_6 D_1\,(F^C_6(C_6,D_1)\wedge H^C_1(D_1))$.
 %Proof of ``claim (b)''. Follows immedietaly from Lemma~\ref{lem:eu2}(b) and the fact that $F^C_6(C_6,D_1)$ is identical to $F^C_6(C_6)_{[d1\mapsto D_1]}$.  
@@ -1771,7 +1783,6 @@ $$
 (  F^C_6(C_6,D_1)\land
   F^C_7(C_7,D_2)\land  
 F^B_2(C_2)\land F^B_3(C_3)\land
-
    H^C_1(D_1)\land H^C_2(D_2) )
 \to
   \\
