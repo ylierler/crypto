@@ -5,6 +5,7 @@
 \usepackage{named}
 \usepackage{changepage}
 \usepackage{verbatim}
+\usepackage{xcolor}
 
 \newtheorem{proposition}{Proposition}
 \newtheorem{lemma}{Lemma}
@@ -1486,14 +1487,13 @@ is satisfied by all regular interpretations of $\sigma^\#$.
 \end{theorem}
 
 
-\subsection{First reformulation}
+%\subsection{First reformulation}
 
 
 
 As the first step towards proving Theorem~\ref{thm:bc}, we reformulate it
 as an assertion about provability in a first-order theory.
-
-Consider one more extension of the signature $\sigma^\#$ obtained 
+Consider an extension of the signature $\sigma^\#$ obtained 
 by adding
 %from the signature extended in Section~\ref{sec:reform1}
 %by adding 
@@ -1515,7 +1515,7 @@ with the following axioms:
   interpretations;
 \item the antecedent $\exists N(N=n\land N>0)$ of~(\ref{eq:thm:bc}),
   denoted by~$\ug$;
-\item the first-order sentences $F^B_2(C^*_2),\dots,F^B_5(C^*_5)$;
+\item the first-order sentences $F^B_2(C^*_2),\dots,F^B_5(C^*_5)$ listed in~(\ref{dd2})--(\ref{dd5});
 %  obtained from $F^B_2(C_2)$, $\dots,$ $F^B_5(C_5)$ by
 %  substituting the constants $C^*_1,\dots,C^*_5$ for the variables
 %  $C_1,\dots,C_5$; 
@@ -1584,45 +1584,66 @@ the first formula in the lemma statement.
   \beq
   G_B(C^*_2,\dots,C^*_5)\lrar  G^o_C(C^*_2, C^*_3, C^*_6, C^*_7) 
   \eeq{reform2.1}
-is provable in the theory $T_{BC}$.}
+is provable in $T_{BC}$.}
 
 \medskip
-This reformulation is proved below, and then the
-original version of Theorem~\ref{thm:bc}
-will follow.  Indeed, consider any regular interpretation~$\I$
-of the signature~$\sigma^\#$ that satisfies the antecedent~$\ug$
-of~(\ref{eq:thm:bc}); we need to verify that~$\I$ satisfies the consequent
-of~(\ref{eq:thm:bc}).
-
-Consider an extension of~$\I$ to the signature of~$T_{BC}$ that
-satisfies 
-$$F^B_2(C_2^*),\dots,F^B_5(C_5^*),F^C_6(C_6^*,D^*_1),F^C_7(C_7^*,D^*_2), H^C_1(D^*_1),\hbox{ and }H^C_2(D^*_2);$$ 
-such an extension exists by
-Lemmas~\ref{lem:eu}(a) and~\ref{lem:eu2.2}. 
-
-%While this claim is obvious for the most part, it makes sense to point at the following:
-%\begin{itemize}
-%\item formula $F^C_6(C_6^*,D^*_1)$ is obtained from the formula $F^C_6(C_6^*)$ by replacing the constant $D_1^*$ with the constant $d1$; by Lemma~\ref{lem:eu}(a) there exists an extension of~$\I$ that satisfies $F^C_6(C_6^*)$. Then we can choose the value of $D_1^*$ in that extension to be that of $d1$;
-%and
-%\item formula $F^C_7(C_7^*,D^*_2)$ is obtained from the formula $F^C_7(C_7^*)$ by replacing the constant $D_2^*$ with the constant $d2$. The reasoning of the previous bullet applies.
-%\end{itemize}
-
-We take the liberty to denote that
-extension by the same symbol~$\I$. Since~$\I$ satisfies all axioms of
-the theory~$T_{BC}$,
-$\I$ satisfies its theorem~(\ref{reform2.1}).
-It is easy to see from the provability of~(\ref{reform2.1}) in~$T_{BC}$ that the
-following formula is also provable in~$T_{BC}$ given that $H^*_1(D^*_1)$ and $H^*_2(D^*_2)$ are its axioms
-and the fact that $G^p_C(D^*_1,D^*_2)$ is a conjunction of formulas~$H^*_1(D^*_1)$ and $H^*_2(D^*_2)$:
+\begin{lemma}\label{lem:bc1}
+ The formula 
+ \beq\mathit{pcomp}(B)\lrar\mathit{pcomp}(C)
+ \eeq{eq:lem:bc1}
+ is equivalent in~$T_{BC}$ to formula~(\ref{reform2.1}).
+\end{lemma}
+\begin{proof}
+  Formula~\eqref{eq:lem:bc1} can be expanded to:
+$$
+\ba l
+\forall C_2 C_3 C_4 C_5\Big(        
+  F^B_2(C_2)\land F^B_3(C_3)\land F^B_4(C_4)\land F^B_5(C_5) \to G_B(C_2,C_3,C_4,C_5)
+\Big) \lrar\\
+ \exists D_1 D_2 \forall C_2 C_3 C_6 C_7\Big( 
+ F^B_2(C_2)\land F^B_3(C_3)\land
+  F^C_6(C_6,D_1)\land
+  F^C_7(C_7,D_2) 
+\to
+  \\
+\hspace{30mm} 
+ G^p_C(D_1, D_2) \land G^o_C(C_2, C_3, C_6, C_7) 
+\Big).
+\ea
+$$
+An argument similar to that in the proof of Lemma~{\color{blue} 1 (Vladimir's version)} can be used to show that the left hand side of the equivalence of this formula is equivalent to   $G_B(C^*_2,\dots,C^*_5)$.
+It is now sufficient to illustrate that the right hand side of the equivalence of this formula, namely,
 \beq
-  G_B(C^*_2,\dots,C^*_5)\lrar (G^p_C(D^*_1,D^*_2) \to G^o_C(C^*_2, C^*_3, C^*_6, C^*_7)). 
-  \eeq{reform2.1.1}
-Interpretation $\I$ satisfies~\eqref{reform2.1.1}, which is equivalent to
-\beq
+\ba l
+\exists D_1 D_2 \forall C_2 C_3 C_6 C_7\Big( 
+ F^B_2(C_2)\land F^B_3(C_3)\land
+  F^C_6(C_6,D_1)\land
+  F^C_7(C_7,D_2) 
+\to
+  \\
+\hspace{30mm} 
+ G^p_C(D_1, D_2) \land G^o_C(C_2, C_3, C_6, C_7) 
+\Big).
+\ea
+\eeq{eq:lem:bc1.0}
+ is equivalent to
+\beq G^o_C(C^*_2, C^*_3, C^*_6, C^*_7).
+\eeq{eq:lem:bc1.2}
+We construct a proof of this equivalence in $T_{BC}$ by showing a chain of equivalences starting from~\eqref{eq:lem:bc1.2} 
+and
+ending with~\eqref{eq:lem:bc1.0}. 
+
+
+Recall that  $H^*_1(D^*_1)$ and $H^*_2(D^*_2)$ are axioms of theory $T_{BC}$
+and that $G^p_C(D^*_1,D^*_2)$ denotes a conjunction of formulas~$H^*_1(D^*_1)$ and $H^*_2(D^*_2)$.
+Consequently,~\eqref{eq:lem:bc1.2} is equivalent in~$T_{BC}$ to
+%\beq
+$$  G^p_C(D^*_1,D^*_2) \to G^o_C(C^*_2, C^*_3, C^*_6, C^*_7),
+$$
+%\eeq{eq:lem:bc1.3}
+which is equivalent to
+$$%\beq
 \ba{l}
-\forall C_2\cdots C_5(C_2=C_2^* \land\cdots \land C_5=C_5^* \to 
-\\
-\hspace{30mm}G_B(C_2,C_3,C_4,C_5))\ \lrar\\
 \hspace{0mm}
 \forall D_1 D_2 C_2 C_3 C_6 C_7\Big( 
   D_1=D^*_1\land
@@ -1635,29 +1656,10 @@ Interpretation $\I$ satisfies~\eqref{reform2.1.1}, which is equivalent to
   \\
 \hspace{30mm} 
 \big(G^p_C(D_1,D_2) \to G^o_C(C_2, C_3, C_6, C_7)\big) 
-\Big),
+\Big).
   \ea
- \eeq{eq:2}
- Let us consider the right hand side of the equivalence above. It is equivalent to
-$$%%\beq
-\ba{l}
-\forall D_1 D_2 C_2 C_3 C_6 C_7\Big( 
-  D_1=D^*_1\land
-  D_2=D^*_2\land\\
-\hspace{18mm}
-  C_2=C_2^*\land
-  C_3=C_3^*\land
-  C_6=C_6^*\land
-  C_7=C_7^* \land 
-  G^p_C(D_1,D_2) 
-\to
-  \\
-\hspace{30mm} 
- G^o_C(C_2, C_3, C_6, C_7) 
-\Big),
-  \ea
- $$
- which we can rewrite as
+$$% \eeq{eq:lem:bc1.4}
+This formula, in turn, is equivalent  to formula
 \beq
 \ba{l}
 \forall D_1 D_2 C_2 C_3 C_6 C_7\Big( 
@@ -1675,33 +1677,40 @@ $$%%\beq
  G^o_C(C_2, C_3, C_6, C_7) 
 \Big).
   \ea
-\eeq{eq:1}
- From Lemma~\ref{lem:eu}(b) we conclude
-that~$\I$ satisfies  the formulas
+\eeq{eq:lem:bc1.5}
+ 
+By Lemma~\ref{lem:eu}(b) and the composition of theory~$T_{BC}$, formulas listed in (b) condition of that lemma are axioms of $T_{BC}$.
+Since $F^B_i(C^*_i)$ with $(i=2,\dots,5)$ are axioms as well, the formulas 
 $$
 \ba l
 %\forall C_1(F^A_1(C_1) \lrar C_1=C^*_1),\\
-\forall C_i(F^B_i(C_i) \lrar C_i=C^*_i) \qquad (i=2,\dots,5).\\
+\forall C_i(F^B_i(C_i) \lrar C_i=C^*_i) \qquad (i=2,\dots,5)\\
 %\forall C_j(F^C_j(C_j) \lrar C_j=C^*_j) \qquad (j=6,7).
 \ea
 $$
-From Lemma~\ref{lem:eu2}(b) we conclude
-that~$\I$ satisfies  the formulas
+are theorems of $T_{BC}$.
+
+Using similar line of reasoning and Lemma~\ref{lem:eu2}(b),
+we  conclude
+that the formulas
 $$
 \ba l
 \forall D_1\,C_6(F^C_6(C_6,D_1) \lrar C_6=C^*_6),\\
-\forall D_2\,C_7(F^C_7(C_7,D_2) \lrar C_7=C^*_7).\\
+\forall D_2\,C_7(F^C_7(C_7,D_2) \lrar C_7=C^*_7)\\
 \ea
 $$
-From Lemma~\ref{lem:privatedefs} we conclude
-that~$\I$ satisfies  the formulas
+are theorems of $T_{BC}$.
+Similarly, from Lemma~\ref{lem:privatedefs} and the composition of theory~$T_{BC}$, it follows 
+that  the formulas
 $$
 \ba l
 \forall D_1 (H^C_1(D_1) \lrar D_1=D^*_1),\\
-\forall D_2 (H^C_2(D_2) \lrar D_2=D^*_2).\\
+\forall D_2 (H^C_2(D_2) \lrar D_2=D^*_2)\\
 \ea
 $$
-Consequently,~$\I$ satisfies the formula~\eqref{eq:1} if and only if it satisfies the formula
+are the theorems of $T_{BC}$.
+
+Consequently,~formula~\eqref{eq:lem:bc1.5} is equivalent in~$T_{BC}$ to the formula
 $$
 \ba{l}
 \forall D_1 D_2 C_2 C_3 C_6 C_7\Big( 
@@ -1716,7 +1725,7 @@ $$
   \\
 \hspace{30mm} 
  G^o_C(C_2, C_3, C_6, C_7) 
-\Big).
+\Big)
   \ea
 $$
 which is equivalent to 
@@ -1734,7 +1743,7 @@ $$
 \hspace{30mm} 
   (F^B_2(C_2)\land F^B_3(C_3))\to
  G^o_C(C_2, C_3, C_6, C_7) 
-\Big).
+\Big)
   \ea
 $$
 and which is then equivalent to
@@ -1791,80 +1800,50 @@ F^B_2(C_2)\land F^B_3(C_3)\land
 \Big),
   \ea
 $$
- and consequently to
- $$%%\beq
-  \ba l
-  \exists D_1 D_2 \forall C_2 C_3 C_6 C_7\Big( 
- (F^B_2(C_2)\land F^B_3(C_3)\land
-  F^C_6(C_6,D_1)\land
-  F^C_7(C_7,D_2)) 
-\to
-  \\
-\hspace{30mm} 
- (G^p_C(D_1, D_2) \land G^o_C(C_2, C_3, C_6, C_7) )
-\Big).
-  \ea
- $$
-
-Earlier it has been shown that the left-hand side of~\eqref{eq:2} is equivalent to
-$$
-\ba l
-\forall C_2 C_3 C_4 C_5\Big(        
-  F^B_2(C_2)\land F^B_3(C_3)\land F^B_4(C_4)\land F^B_5(C_5) \to G_B(C_2,C_3,C_4,C_5)
-\Big).
-\ea
-$$
-We now put the observations about the right-hand side and left-hand side of ~\eqref{eq:2} together and conclude that it is equavlent to
-$$
-\ba l
-\forall C_2 C_3 C_4 C_5\Big(        
-  F^B_2(C_2)\land F^B_3(C_3)\land F^B_4(C_4)\land F^B_5(C_5) \to G_B(C_2,C_3,C_4,C_5)
-\Big) \lrar\\
- \exists D_1 D_2 \forall C_2 C_3 C_6 C_7\Big( 
- F^B_2(C_2)\land F^B_3(C_3)\land
-  F^C_6(C_6,D_1)\land
-  F^C_7(C_7,D_2) 
-\to
-  \\
-\hspace{30mm} 
- G^p_C(D_1, D_2) \land G^o_C(C_2, C_3, C_6, C_7) 
-\Big).
-\ea
-$$
-which is identical to
-the consequent $\mathit{pcomp}(B)\lrar\mathit{pcomp}(C)$
+ and consequently to~\eqref{eq:lem:bc1.0}.
+%This shows that this formula is equivalent in~$T_{BC}$ to formula~(\ref{reform2.1}).
+\end{proof}
+This reformulation of Theorem~\ref{thm:bc} will be proved later, and then the
+original version of Theorem~\ref{thm:bc}
+will follow.  Indeed, let~$\I$ be a regular interpretation
+of the signature~$\sigma^\#$ that satisfies the antecedent~$\ug$
 of~(\ref{eq:thm:bc}).
+Consider an extension of~$\I$ to the signature of~$T_{BC}$ that
+satisfies 
+$$F^B_2(C_2^*),\dots,F^B_5(C_5^*),F^C_6(C_6^*,D^*_1),F^C_7(C_7^*,D^*_2), H^C_1(D^*_1),\hbox{ and }H^C_2(D^*_2);$$ 
+such an extension exists by
+Lemmas~\ref{lem:eu}(a) and~\ref{lem:eu2.2}. 
+The  reformulation of Theorem~\ref{thm:bc} and Lemma~\ref{lem:bc1} imply that this extension of $\I$ satisfies formula~(\ref{eq:lem:bc1})
+which is consequent of~(\ref{eq:thm:bc}).
+
 
 \subsection{Second reformulation}
 
-In this section we simplify several subformulas of equivalence~(\ref{reform2.1}).
-Recall that 
-$G_B(C_2,\dots, C_5)$ is the conjunction of
-formulas~(\ref{a1fcdef}), (\ref{b2f}), (\ref{b3f}), (\ref{b4f}),
-and (\ref{b5f})
-and 
-$G^o_C(C_2,C_3,C_6,C_7)$ is the conjunction of
-formulas~(\ref{a1fcdef}), (\ref{b2f}), (\ref{b3f}), (\ref{c6f}), (\ref{c7f}).
-%and $G^p_C(D_1,D_2)$ is the conjunction of $H^C_1(D_1)$ and $H^C_2(D_2)$, which are formulas
-%(\ref{c4fcdefV}) and
-%(\ref{c5fcdefV}), respectively.
+%In this section we simplify several subformulas of equivalence~(\ref{reform2.1}).
+%Recall that 
+%$G_B(C_2,\dots, C_5)$ is the conjunction of
+%formulas~(\ref{a1fcdef}), (\ref{b2f}), (\ref{b3f}), (\ref{b4f}),
+%and (\ref{b5f})
+%and 
+%$G^o_C(C_2,C_3,C_6,C_7)$ is the conjunction of
+%formulas~(\ref{a1fcdef}), (\ref{b2f}), (\ref{b3f}), (\ref{c6f}), (\ref{c7f}).
 
 
 
-Note how theory $T_{BC}$ includes many of the statements of theory $T_{AB}$.
-Now we use the  simplifications and notation as
-introduced
-in Section~\ref{sec:reformThm1}
-within items 1, 6,  7, 8, and~9. 
-We observe that the claims of these items hold in the scope of theory $T_{BC}$ and the considered conjunctions of this section. 
-By~$T'_{BC}$ we denote the theory obtained by adding~$\dOne$, which is formula (\ref{a1fcdef}),
+%Note how theory $T_{BC}$ includes many of the statements of theory $T_{AB}$.
+%Now we use the  simplifications and notation as
+%introduced
+%in Section~\ref{sec:reformThm1}
+%within items 1, 6,  7, 8, and~9. 
+%We observe that the claims of these items hold in the scope of theory $T_{BC}$ and the considered conjunctions of this section. 
+By~$T'_{BC}$ we denote the theory obtained by adding~formula (\ref{a1fcdef}), denoted as $\dOne$,
 to~$T_{BC}$ as an axiom.
 
 The result of substituting $C_6^*$ for $C_6$ in~(\ref{c6f}) is equivalent
 in~$T_{BC}$ to the formula
 $$
 \forall KN
-(1\leq K\leq 2\times N-1 \land N=n\to\co(C^*_6(K))\leq 1).
+(1\leq K\leq 2\times N-1 \land N=n\to\co(C^*_6(K))\leq 1)
 $$
 denoted by $\bFourfs'$.
 
@@ -1874,34 +1853,16 @@ $$
 \forall KN
 (1\leq K\leq 2\times N-1
 \land N=n\to
-\co(C^*_7(K))\leq 1).
+\co(C^*_7(K))\leq 1)
 $$
 denoted by $\bFivefs'$.
 
 
 \medskip
-The stated observations  show that Theorem~\ref{thm:bc} can be further
+Using introduced notation,  Theorem~\ref{thm:bc} can be further
 reformulated as follows:
 
 \medskip\noindent{\bf Theorem~\ref{thm:bc}, second reformulation.}
-\emph{The formula~\eqref{gamma2}, namely,
-$$
-\ba r
-\bTwofgeq\land \bTwofleq\land \bThreefgeq\;\land\quad\\
-\bThreefleq\;\land\bFourfs\land \bFivefs.
-\ea
-$$%\eeq{gamma2}
-is equivalent in~$T'_{BC}$ to the formula
-$$
-\ba r
-\bTwofgeq\land \bTwofleq\land \bThreefgeq\;\land\quad\\
-\bThreefleq\;\land\bFourfs'\land \bFivefs'.
-\ea
-$$%\eeq{gamma3}
-}
-
-\medskip
-The conclusion of the theorem trivially follows from the following claim:
 \emph{The formula
 $$
 \ba r
@@ -1916,8 +1877,20 @@ $$
 $$
 }
 
-\noindent
-The last claim in turn follows from the following two lemmas.
+The first reformulation of Theorem~\ref{thm:bc} follows from the second reformulation as 
+$G_B(C^*_2,\dots,C^*_5)$ is equivalent in~$T'_{BC}$ to the formula
+$$ F^B_2(C^*_2)\land F^B_3(C^*_3)\land F^B_4(C^*_4)\land F^B_5(C^*_5) \land \bFourfs\land \bFivefs,$$
+while 
+$G^o_C(C^*_2, C^*_3, C^*_6, C^*_7)$ is equivalent in~$T'_{BC}$ to the formula
+$$ F^B_2(C^*_2)\land F^B_3(C^*_3)\land F^B_4(C^*_4)\land F^B_5(C^*_5) \land \bFourfs'\land \bFivefs'.$$
+
+
+
+
+
+\medskip
+The second reformulation of Theorem~\ref{thm:bc} trivially follows from the following lemmas.
+
 \begin{lemma}\label{claim8}
 $T'_{BC}\vdash \bFourfs \lrar  \bFourfs'$.
 \end{lemma}
@@ -1926,24 +1899,14 @@ $T'_{BC}\vdash \bFourfs \lrar  \bFourfs'$.
 \begin{lemma}\label{claim9}
 $T'_{BC}\vdash \bFivefs \lrar  \bFivefs'$.
 \end{lemma}
-We now prove Lemmas~\ref{claim8} whereas Lemma~\ref{claim9} is proved similarly.
+We now prove Lemmas~\ref{claim8}, whereas Lemma~\ref{claim9} is proved similarly.
 \begin{proof}
-We start by showing that
-\beq
-T'_{BC}\vdash  \bFourfs \to  \bFourfs'.
-\eeq{eq:claim8rightdirection}
-First, we assume the left-hand side of the implication:
-$$T'_{BC},\bFourfs\vdash  \bFourfs.$$
-
-We observe that $\bFourfs$ is the formula equivalent to
-  $$
-\forall K(1\leq K\leq 2\times n-1   \to \co(C^*_4(K,n))\leq 1).
-$$
-Thus,
-\beq
-T'_{BC},\bFourfs\vdash  \forall K(1\leq K\leq 2\times n-1   \to \co(C^*_4(K,n))\leq 1).
-\eeq{eq:claim8.1}
-
+The statement of this lemma follows immediately from the following claim
+  \beq
+T'_{BC}\vdash 
+\forall K(C^*_6(K)=C^*_4(K,n)).
+\eeq{eq:claim8.3}
+We now focus on proving this claim.
 
 
 Recall that  $F^C_4(C^*_4)$ is an axiom in $T'_{BC}$. Then, $T'_{BC}$ entails its instance with $N=n$, and consequently:
@@ -1956,8 +1919,9 @@ T'_{BC}\vdash \forall VK(V\in C^*_4(K,n) \lrar \exists IJ(V=(I,J) \land q(I,J)
 $$\ba l
 \forall V_1V_2V_3( D^*_1(V_1,V_2,V_3)\lrar\\
 \hskip 21mm
-\exists I J  (1\leq I\leq n \land 1\leq J\leq n\;\land\\
-\hskip 33mm
+\exists I J  (1\leq I\leq n \land 1\leq J\leq n\;\land
+%\\
+%\hskip 33mm
  V_1=I\land V_2=J \land V_3= I-J+n)).
 \ea
 $$
@@ -1973,7 +1937,7 @@ V=(I,J)\land\\
    \ea
    \eeq{eq:claim8.2.1}
 
-   Recall that $\dOne$ is an axiom of  $T'_{BC}$ and has the form:
+Recall that $\dOne$ is an axiom of  $T'_{BC}$ and has the form:
    $$
 \forall X Y (q(X,Y) \to
 1 \leq X \leq n \land 1 \leq Y \leq n \land \exists I(I=X)
@@ -1982,6 +1946,7 @@ $$
 Consequently,
 $$T'_{BC}\vdash \forall I J (q(I,J) \to  1 \leq I \leq n \land 1 \leq J \leq n).
 $$
+
 Putting this together with claim~\eqref{eq:claim8.2.1} we conclude that
 $$
 \ba{l}
@@ -1993,38 +1958,8 @@ V=(I,J)
 $$  
 The last claim together with claim \eqref{eq:claim8.2} allows us to conclude that
 $$T'_{BC}\vdash 
-\forall VK(V\in C^*_6(K)\lrar V\in C^*_4(K,n))$$ 
-and hence
-\beq
-T'_{BC}\vdash 
-\forall K(C^*_6(K)=C^*_4(K,n)).
-\eeq{eq:claim8.3}
-This claim together with claim \eqref{eq:claim8.1} allows us to conclude that
-$$T'_{BC},\bFourfs\vdash  \forall K(1\leq K\leq 2\times n-1   \to \co(C^*_6(K))\leq 1).
-$$
-Note how the right hand side of the entailment symbol is formula $\bFourfs'$. Consequently, claim~\eqref{eq:claim8rightdirection} follows.
-
-
-We now show that
-\beq
-T'_{BC}\vdash    \bFourfs' \to \bFourfs.
-\eeq{eq:claim8leftdirection}
-We assume the left-hand side of the implication:
-\beq
-T'_{BC},\bFourfs'\vdash  \bFourfs'.
-\eeq{eq:claim8.4}  
-
-We observe that $\bFourfs'$ is the formula
-  $$
-  \forall K(1\leq K\leq 2\times n-1   \to \co(C^*_6(K))\leq 1).
-$$
-By claim~\eqref{eq:claim8.3}, this formula is equivalent in $T'_{BC}$ to formula
-$$
-\forall K(1\leq K\leq 2\times n-1   \to \co(C^*_4(K,n))\leq 1),
-$$
-which is equivalent to formula $\bFourfs$. Using claim~\eqref{eq:claim8.4}, we conclude that
-$$T'_{BC},\bFourfs'\vdash  \bFourfs$$
-and hence claim~\eqref{eq:claim8leftdirection} follows.
+\forall VK(V\in C^*_6(K)\lrar V\in C^*_4(K,n)).$$ 
+and hence claim~\eqref{eq:claim8.3} follows.
 \end{proof}
 
 
